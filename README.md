@@ -1,2 +1,2 @@
 # my-portfolio
-this is git portfolio
+this is a git portfolio
