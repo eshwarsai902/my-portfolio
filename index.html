@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- EDIT: page title and search description -->
+  <title>Eshwar Sai | B.Tech IT Student</title>
+  <meta name="description" content="Portfolio of Naragani Eshwar Sai, a second-year B.Tech Information Technology student in Hyderabad working towards a career in software development.">
+  <link rel="icon" href="data:,">
+
+  <style>
+    /* =====================================================
+       1. COLOURS  (EDIT HERE)
+       Each colour is written as light-dark(LIGHT, DARK).
+       ===================================================== */
+    :root {
+      color-scheme: light dark;              /* follows the device setting */
+      --bg:       light-dark(#f4f7fb, #0b1322);
+      --surface:  light-dark(#ffffff, #121d33);
+      --text:     light-dark(#0f1b2d, #e9eff9);
+      --muted:    light-dark(#475569, #a9b7ce);
+      --line:     light-dark(#d5deea, #263654);
+      --accent:   light-dark(#1d4ed8, #8db0ff);  /* buttons and links */
+      --on-accent:light-dark(#ffffff, #0b1322);  /* text on accent */
+      --teal:     light-dark(#0b6e69, #5fd6c9);
+      --signal:   light-dark(#d97706, #ffc457);  /* moving "data packets" */
+
+      --font-head: "Avenir Next", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+      --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --width: 68rem;
+    }
+    /* Set by the theme button */
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"]  { color-scheme: dark; }
+
+    /* =====================================================
+       2. BASE
+       ===================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.65;
+      overflow-wrap: break-word;            /* stops long names overflowing */
+    }
+    h1, h2, h3 { font-family: var(--font-head); line-height: 1.15; letter-spacing: -0.02em; }
+    h2 { font-size: clamp(1.6rem, 3.5vw, 2.15rem); }
+    h3 { font-size: 1.15rem; }
+    a { color: var(--accent); }
+    ul { list-style: none; }
+    [hidden] { display: none !important; }
+
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+    .wrap { width: min(100% - 2.5rem, var(--width)); margin-inline: auto; }
+
+    .skip-link {
+      position: absolute; left: 1rem; top: -5rem; z-index: 20;
+      background: var(--accent); color: var(--on-accent);
+      padding: 0.5rem 1rem; border-radius: 8px;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    /* =====================================================
+       3. NAVIGATION
+       ===================================================== */
+    .site-header {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { display: flex; align-items: center; gap: 1rem; min-height: 4rem; flex-wrap: wrap; }
+    .brand {
+      margin-right: auto; min-width: 0;
+      font-family: var(--font-head); font-weight: 700; font-size: 1.15rem;
+      color: var(--text); text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; padding: 0.25rem 0; }
+    .nav-links a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 6px; }
+
+    .icon-btn {
+      display: none; place-items: center;
+      height: 2.5rem; min-width: 2.5rem; padding: 0 0.75rem;
+      border: 1px solid var(--line); border-radius: 999px;
+      background: var(--surface); color: var(--text);
+      font: inherit; font-size: 0.9rem; cursor: pointer;
+    }
+    .icon-btn:hover { border-color: var(--accent); }
+    .js #theme-toggle { display: inline-grid; }   /* buttons only show if JavaScript works */
+
+    /* =====================================================
+       4. HERO
+       ===================================================== */
+    .hero {
+      display: grid; grid-template-columns: 1.15fr 0.85fr;
+      align-items: center; gap: 3rem;
+      padding-block: clamp(3rem, 8vw, 6.5rem);
+    }
+    .hero > * { min-width: 0; }
+    .hero h1 { font-size: clamp(2.6rem, 7vw, 4.75rem); font-weight: 800; }
+    .hero .name { display: block; }
+    .hero .headline {
+      margin-top: 1.25rem; max-width: 32ch;
+      font-size: clamp(1.15rem, 2.2vw, 1.4rem); color: var(--muted);
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+    .btn {
+      display: inline-block; padding: 0.75rem 1.4rem;
+      border: 1px solid var(--accent); border-radius: 10px;
+      font-weight: 600; text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary { background: var(--accent); color: var(--on-accent); }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 30%, transparent); }
+
+    /* =====================================================
+       5. NETWORK ARTWORK (pure CSS, decoration only)
+       ===================================================== */
+    .network {
+      position: relative; width: min(100%, 24rem); aspect-ratio: 1;
+      justify-self: center;
+      background: radial-gradient(circle, color-mix(in srgb, var(--accent) 16%, transparent), transparent 68%);
+    }
+    .ring { position: absolute; inset: 14%; border: 1.5px dashed var(--line); border-radius: 50%; }
+    .link {
+      position: absolute; left: 50%; top: 50%; width: 36%; height: 2px;
+      transform-origin: 0 50%; transform: rotate(var(--angle));
+      background: linear-gradient(90deg, var(--accent), var(--teal));
+    }
+    .link::after {                            /* the travelling packet */
+      content: ""; position: absolute; top: -3px; left: 0;
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--signal); opacity: 0;
+      animation: send 2.4s var(--delay) 3;    /* plays 3 times, then stops */
+    }
+    .network:hover .link::after { animation: send-again 2.4s var(--delay) infinite; }
+    @keyframes send       { 10%, 85% { opacity: 1; } 100% { left: 92%; } }
+    @keyframes send-again { 10%, 85% { opacity: 1; } 100% { left: 92%; } }
+
+    .node {
+      position: absolute; left: var(--x); top: var(--y); translate: -50% -50%;
+      display: grid; place-items: center;
+      width: 22%; aspect-ratio: 1; border-radius: 50%;
+      background: var(--surface); border: 2px solid var(--teal);
+      font-family: var(--font-head); font-weight: 700; font-size: 0.9rem;
+      transition: scale 0.2s;
+    }
+    .node:hover { scale: 1.1; }
+    .node.hub { width: 30%; background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-size: 1.5rem; }
+
+    /* =====================================================
+       6. SECTIONS
+       ===================================================== */
+    section.block {
+      display: grid; grid-template-columns: 16rem 1fr; gap: 2rem;
+      padding-block: clamp(2.75rem, 6vw, 4.5rem);
+      border-top: 1px solid var(--line);
+    }
+    section.block > * { min-width: 0; }
+    .lead { font-size: 1.15rem; max-width: 60ch; }
+
+    .education { border-left: 4px solid var(--teal); padding-left: 1.25rem; }
+    .education p { color: var(--muted); }
+
+    .skill-group { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; padding-block: 1rem; border-bottom: 1px solid var(--line); }
+    .skill-group:first-child { padding-top: 0; }
+    .skill-group:last-child  { border-bottom: 0; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .chips li {
+      padding: 0.3rem 0.9rem; border-radius: 8px;
+      background: var(--surface); border: 1px solid var(--line);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .chips li:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+    .project {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+      overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+    .project:hover, .project:focus-within {
+      transform: translateY(-4px); border-color: var(--accent);
+      box-shadow: 0 18px 40px color-mix(in srgb, var(--accent) 18%, transparent);
+    }
+    .project-art {                            /* mini browser window drawn in CSS */
+      padding: 1rem; display: grid; gap: 0.6rem;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 20%, var(--surface)), color-mix(in srgb, var(--teal) 20%, var(--surface)));
+    }
+    .project-art span { display: block; height: 0.7rem; border-radius: 99px; background: var(--surface); }
+    .project-art span:nth-child(1) { width: 4rem; }
+    .project-art span:nth-child(2) { width: 65%; height: 1.4rem; }
+    .project-art span:nth-child(3) { width: 45%; }
+    .project-body { padding: 1.5rem; }
+    .status { display: inline-block; margin-block: 0.5rem; font-size: 0.9rem; font-weight: 600; color: var(--teal); }
+    .status::before { content: ""; display: inline-block; width: 0.55rem; height: 0.55rem; margin-right: 0.45rem; border-radius: 50%; background: var(--signal); }
+    .project-body .chips { margin-top: 1rem; }
+    details { margin-top: 1.25rem; }
+    summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+    details ul { list-style: disc; padding: 0.6rem 0 0 1.25rem; color: var(--muted); }
+
+    .goals { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
+    .goal { padding: 1.4rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+    .goal p { margin-top: 0.4rem; color: var(--muted); }
+
+    footer { border-top: 1px solid var(--line); padding-block: 2rem; color: var(--muted); font-size: 0.95rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; }
+
+    /* =====================================================
+       7. TABLET AND MOBILE
+       ===================================================== */
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; }
+      .network { width: min(100%, 20rem); }
+      section.block { grid-template-columns: 1fr; gap: 1.5rem; }
+    }
+    @media (max-width: 720px) {
+      .js #menu-toggle { display: inline-grid; }
+      .nav-links { width: 100%; flex-direction: column; gap: 0; }
+      .nav-links a { display: block; padding: 0.7rem 0; }
+      .js .nav-links { display: none; }
+      .js .nav-links.open { display: flex; padding-bottom: 0.75rem; }
+      html:not(.js) .site-header { position: static; }
+      .skill-group { grid-template-columns: 1fr; gap: 0.5rem; }
+    }
+
+    /* =====================================================
+       8. REDUCED MOTION
+       ===================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ================= NAVIGATION ================= -->
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main">
+      <!-- EDIT: display name -->
+      <a class="brand" href="#home">Eshwar Sai</a>
+      <button class="icon-btn" id="theme-toggle" type="button">Dark mode</button>
+      <button class="icon-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#goals">Goals</a></li>
+        <li id="contact-nav" hidden><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <div class="wrap hero" id="home">
+      <div>
+        <!-- EDIT: name and headline -->
+        <h1>Hi, I'm <span class="name">Eshwar Sai</span></h1>
+        <p class="headline">B.Tech Information Technology student, learning my way to becoming a software developer.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#projects">View my first project</a>
+          <a class="btn" href="#about">More about me</a>
+        </div>
+      </div>
+
+      <!-- Decorative network. EDIT the short labels if your languages change. -->
+      <div class="network" aria-hidden="true">
+        <div class="ring"></div>
+        <span class="link" style="--angle:-90deg; --delay:0s"></span>
+        <span class="link" style="--angle:-18deg; --delay:.3s"></span>
+        <span class="link" style="--angle:54deg;  --delay:.6s"></span>
+        <span class="link" style="--angle:126deg; --delay:.9s"></span>
+        <span class="link" style="--angle:198deg; --delay:1.2s"></span>
+        <span class="node hub" style="--x:50%; --y:50%">&lt;/&gt;</span>
+        <span class="node" style="--x:50%;    --y:14%">C</span>
+        <span class="node" style="--x:84.24%; --y:38.88%">Java</span>
+        <span class="node" style="--x:71.16%; --y:79.12%">Python</span>
+        <span class="node" style="--x:28.84%; --y:79.12%">JS</span>
+        <span class="node" style="--x:15.76%; --y:38.88%">HTML</span>
+      </div>
+    </div>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="wrap block" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About me</h2>
+      <!-- EDIT: your introduction -->
+      <p class="lead">I am a second-year Information Technology student in Hyderabad, and I am still learning. I work with C, Java, Python, HTML and JavaScript, I am interested in IT and networking, and my goal is to become a software developer.</p>
+    </section>
+
+    <!-- ================= EDUCATION ================= -->
+    <section class="wrap block" id="education" aria-labelledby="education-title">
+      <h2 id="education-title">Education</h2>
+      <!-- EDIT: degree, college, year -->
+      <div class="education">
+        <h3>B.Tech in Information Technology</h3>
+        <p>Mahatma Gandhi Institute of Technology, Hyderabad</p>
+        <p>Currently in 2nd year</p>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS AND TOOLS ================= -->
+    <section class="wrap block" id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">Skills and tools</h2>
+      <!-- EDIT: add or remove one <li> for each skill -->
+      <div>
+        <div class="skill-group">
+          <h3>Programming</h3>
+          <ul class="chips"><li>C</li><li>Java</li><li>Python</li><li>JavaScript</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Web markup</h3>
+          <ul class="chips"><li>HTML</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Tools</h3>
+          <ul class="chips"><li>Visual Studio Code</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section class="wrap block" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <!-- EDIT: copy this whole <article> to add another project -->
+      <article class="project">
+        <div class="project-art" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="project-body">
+          <h3>Personal portfolio website</h3>
+          <p class="status">In progress</p>
+          <p>My first portfolio project: this website. It introduces me and records my learning journey, all in a single HTML file.</p>
+          <ul class="chips" aria-label="Built with"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          <details>
+            <summary>Features of this site</summary>
+            <ul>
+              <li>Light and dark themes with a toggle button</li>
+              <li>Layout that adapts to phones, tablets and desktops</li>
+              <li>Network artwork drawn with CSS</li>
+              <li>Keyboard-friendly navigation and reduced-motion support</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================= GOALS AND INTERESTS ================= -->
+    <section class="wrap block" id="goals" aria-labelledby="goals-title">
+      <h2 id="goals-title">Goals and interests</h2>
+      <!-- EDIT: goal and interests -->
+      <div class="goals">
+        <div class="goal">
+          <h3>Career goal</h3>
+          <p>To become a software developer.</p>
+        </div>
+        <div class="goal">
+          <h3>Area of interest</h3>
+          <p>Information technology and networking.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT =================
+         Hidden until you add a link in the LINKS box in the script below. -->
+    <section class="wrap block" id="contact" aria-labelledby="contact-title" hidden>
+      <h2 id="contact-title">Contact</h2>
+      <div class="actions" id="contact-links" style="margin-top:0"></div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="wrap">
+      <!-- EDIT: full name -->
+      <p>&copy; <span id="year">2026</span> Naragani Eshwar Sai</p>
+      <a href="#home">Back to top</a>
+    </div>
+  </footer>
+
+  <script>
+    /* ===== EDIT YOUR LINKS HERE =====
+       Leave a value as "" to keep it hidden.
+       Example: github: "https://github.com/" followed by your username   */
+    const LINKS = {
+      email: "",      // public email address only
+      github: "",     // full profile URL
+      linkedin: ""    // full profile URL
+    };
+
+    const root = document.documentElement;
+    root.classList.add("js");
+
+    /* ----- Contact buttons (built only from the links you filled in) ----- */
+    const labels = { email: "Email me", github: "GitHub", linkedin: "LinkedIn" };
+    const contactBox = document.getElementById("contact-links");
+
+    Object.keys(LINKS).forEach(function (key) {
+      const value = LINKS[key].trim();
+      if (!value) return;
+      const a = document.createElement("a");
+      a.className = "btn";
+      a.textContent = labels[key];
+      a.href = key === "email" ? "mailto:" + value : value;
+      contactBox.appendChild(a);
+    });
+
+    if (contactBox.children.length) {
+      document.getElementById("contact").hidden = false;
+      document.getElementById("contact-nav").hidden = false;
+    }
+
+    /* ----- Light / dark theme ----- */
+    const themeButton = document.getElementById("theme-toggle");
+    const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+    function savedTheme() {
+      try { return localStorage.getItem("theme"); } catch (e) { return null; }
+    }
+    function currentTheme() {
+      return root.dataset.theme || (systemDark.matches ? "dark" : "light");
+    }
+    function updateButton() {
+      themeButton.textContent = currentTheme() === "dark" ? "Light mode" : "Dark mode";
+    }
+
+    const saved = savedTheme();
+    if (saved === "light" || saved === "dark") root.dataset.theme = saved;
+    updateButton();
+
+    themeButton.addEventListener("click", function () {
+      root.dataset.theme = currentTheme() === "dark" ? "light" : "dark";
+      try { localStorage.setItem("theme", root.dataset.theme); } catch (e) { /* storage blocked */ }
+      updateButton();
+    });
+    systemDark.addEventListener("change", updateButton);
+
+    /* ----- Mobile menu ----- */
+    const menuButton = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+
+    function setMenu(open) {
+      navLinks.classList.toggle("open", open);
+      menuButton.setAttribute("aria-expanded", String(open));
+      menuButton.textContent = open ? "Close" : "Menu";
+    }
+    menuButton.addEventListener("click", function () {
+      setMenu(!navLinks.classList.contains("open"));
+    });
+    navLinks.addEventListener("click", function (event) {
+      if (event.target.closest("a")) setMenu(false);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && navLinks.classList.contains("open")) {
+        setMenu(false);
+        menuButton.focus();
+      }
+    });
+
+    /* ----- Footer year ----- */
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
